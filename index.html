@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Color Changer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SVG Colour Changer</h1>
+            <p>Paste SVG code or drag & drop SVG files, modify colours, and download the result</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="input-section">
+                <h3>SVG Code</h3>
+                <div class="textarea-container">
+                    <textarea 
+                        id="svg-input" 
+                        placeholder="Paste your SVG code here or drag and drop an SVG file..."
+                        rows="15"
+                    ></textarea>
+                </div>
+                
+                <div class="color-controls">
+                    <h3>Detected Colors</h3>
+                    <div id="color-list" class="color-list">
+                        <p class="no-colors">No colors detected. Paste SVG code above.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-section">
+                <h3>Preview</h3>
+                <div id="svg-preview" class="svg-preview">
+                    <p class="no-preview">SVG preview will appear here</p>
+                </div>
+                <div class="preview-header">
+
+                    <div class="canvas-controls">
+                        <label for="canvas-color">Background:</label>
+                        <input type="color" id="canvas-color" class="canvas-color-picker" value="#fafbfc" title="Canvas background color">
+                        <button id="canvas-transparent" class="canvas-transparent-btn" title="Transparent background">
+                            <svg width="16" height="16" viewBox="0 0 16 16">
+                                <defs>
+                                    <pattern id="checkerboard" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+                                        <rect x="0" y="0" width="4" height="4" fill="#e0e0e0"/>
+                                        <rect x="4" y="4" width="4" height="4" fill="#e0e0e0"/>
+                                        <rect x="0" y="4" width="4" height="4" fill="#f5f5f5"/>
+                                        <rect x="4" y="0" width="4" height="4" fill="#f5f5f5"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="16" height="16" fill="url(#checkerboard)"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="palette-section">
+                    <h3>Color Palettes</h3>
+                    <div class="palette-controls">
+                        <div class="palette-input-group">
+                            <input type="text" id="palette-name" placeholder="Enter palette name..." maxlength="30">
+                            <button id="save-palette-btn" class="save-palette-btn">Save Palette</button>
+                        </div>
+                        <div id="saved-palettes" class="saved-palettes">
+                            <p class="no-palettes">No saved palettes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="download-btn" class="download-btn" disabled>
+                        Download Modified SVG
+                    </button>
+                    <button id="download-png-btn" class="download-png-btn" disabled>
+                        Download as PNG
+                    </button>
+                    <button id="clear-btn" class="clear-btn">
+                        Clear All
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
